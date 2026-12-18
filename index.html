@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>디지털 역사관 아카이빙 방법론 한눈에 보기</title>
+<style>
+@font-face{font-family:'PretendardSub';src:url(Pretendard-Regular.subset.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PretendardSub';src:url(Pretendard-Bold.subset.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'GeistSub';src:url(Geist-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+  --ink:var(--foreground,#15213A);
+  --mute:var(--muted-foreground,#5B6677);
+  --line:var(--border,#DCE1E9);
+  --card:var(--surface-primary,#FFFFFF);
+  --soft:var(--surface-secondary,#EEF2F8);
+  --acc:var(--chart-1,#26539C);
+  --acc-dim:color-mix(in oklab,var(--acc) 30%,transparent);
+  --acc-faint:color-mix(in oklab,var(--acc) 10%,transparent);
+  --warn:var(--chart-3,#C98A12);
+  --stop:var(--destructive,#B4232F);
+  --ok:var(--success,#2F7D4F);
+  --r:var(--radius,10px);
+  --sans:'PretendardSub',var(--font-sans,-apple-system,'Apple SD Gothic Neo',sans-serif);
+  --num:'GeistSub','PretendardSub',var(--font-sans,system-ui);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--ink);font-size:14px;line-height:1.55}
+html.sa{background:#F7F4EC;--acc-faint:#E7EDF6;--acc-dim:#A8B9D5}
+html.sa body{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+.sa-only{display:none}
+html.sa .sa-only{display:block}
+.hd{padding:36px 0 20px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.hd .k{font-family:var(--num);font-size:12px;letter-spacing:.08em;color:var(--acc)}
+.hd h1{font-size:30px;line-height:1.25;letter-spacing:-.02em;margin:6px 0 10px}
+.hd p{margin:0;color:var(--mute);max-width:760px}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--mute);padding:6px 12px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.panel{display:none;animation:fade .5s ease-out}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 4px}
+.lead{color:var(--mute);margin:0 0 16px;font-size:13px}
+.lab{font-size:11px;color:var(--mute)}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.grid{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.chip{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin:2px 4px 2px 0;white-space:nowrap}
+.chip.acc{border-color:var(--acc);color:var(--acc)}
+.chip.stop{border-color:var(--stop);color:var(--stop)}
+.chip.warn{border-color:var(--warn);color:var(--warn)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+/* 1 overview */
+.stack{display:grid;gap:8px}
+.layer{border-radius:var(--r);padding:12px 14px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s}
+.layer:hover{border-color:var(--acc)}
+.layer b{display:block;font-size:15px;letter-spacing:-.01em}
+.layer span{font-size:12px;color:var(--mute)}
+.layer.out{background:var(--acc);border-color:var(--acc);color:#fff}
+.layer.out span{color:rgba(255,255,255,.8)}
+.layer.flow{background:var(--acc-faint);border-color:var(--acc-dim)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.layer.ref{border-style:dashed;background:transparent}
+.steps4{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.steps4 i{font-style:normal;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--card);border:1px solid var(--acc-dim);color:var(--ink)}
+.principles{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.principles div{border-top:2px solid var(--acc);padding-top:8px;font-size:13px}
+.principles .num{font-size:20px;color:var(--acc);display:block}
+/* 2 flow */
+.flow9{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.st{flex:1 1 92px;min-width:92px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:8px 10px;cursor:pointer;position:relative;text-align:left;font:inherit;color:inherit}
+.st .num{font-size:18px;color:var(--acc)}
+.st b{display:block;font-size:13px}
+.st small{font-size:10px;color:var(--mute)}
+.st.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.st .dot{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.st .dot.part{background:var(--warn)}
+.st .dot.no{background:var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;font-size:11px;color:var(--mute)}
+.detail{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.detail .v{font-size:13px}
+/* 3 hierarchy */
+.hier{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.tree .lv{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.tree .bar{width:4px;align-self:stretch;border-radius:2px;background:var(--acc)}
+.tree .lv:nth-child(2) .bar{opacity:.75}.tree .lv:nth-child(3) .bar{opacity:.5}.tree .lv:nth-child(4) .bar{opacity:.3}
+.tree .lv:nth-child(2){margin-left:16px}.tree .lv:nth-child(3){margin-left:32px}.tree .lv:nth-child(4){margin-left:48px}
+.tree code{font-family:var(--num);font-size:12px;color:var(--acc)}
+.tree b{font-size:13px}
+.tree p{margin:0;font-size:12px;color:var(--mute)}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.axes .center{grid-column:1/-1;text-align:left;background:var(--acc);color:#fff;border-color:var(--acc)}
+.axes .center .lab{color:rgba(255,255,255,.8)}
+.axes .card b{font-size:13px;display:block}
+.axes .card .k{font-size:10px;color:var(--acc);font-weight:700}
+.axes .center .k{color:#fff}
+/* 4 funnel */
+.fun .row{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;margin-bottom:10px}
+.fun .nm{font-weight:700;font-size:14px}
+.fun .nm small{display:block;font-weight:400;font-size:10px;color:var(--mute)}
+.fun .bx{height:auto;min-height:56px;border-radius:var(--r);background:var(--acc-faint);border:1px solid var(--acc-dim);padding:8px 12px;width:0;transition:width .8s ease-out;overflow:hidden}
+.fun .bx b{font-size:13px}
+.fun .bx p{margin:2px 0 0;font-size:12px;color:var(--mute)}
+.fun .row:nth-child(4) .bx{background:var(--acc);border-color:var(--acc);color:#fff}
+.fun .row:nth-child(4) .bx p{color:rgba(255,255,255,.85)}
+.hand{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mute);margin:4px 0 14px 88px}
+.hand .ln{flex:1;height:2px;background:var(--acc-dim)}
+/* 5 ontology */
+#onto{width:100%;display:block}
+#onto .node rect{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+#onto .node.sel rect{stroke:var(--acc);stroke-width:2}
+#onto .node text{fill:var(--ink);font-family:var(--sans)}
+#onto .node .t{font-weight:700}
+#onto .node .s{fill:var(--mute)}
+#onto .node{cursor:pointer}
+#onto .node.dim{opacity:.35}
+#onto .edge path{fill:none;stroke:var(--acc-dim);stroke-width:1.6}
+#onto .edge.hi path{stroke:var(--acc);stroke-width:2.2;stroke-dasharray:6 5;animation:dash 1.2s linear infinite}
+#onto .edge.dim{opacity:.25}
+#onto .edge rect{fill:var(--card)}
+#onto .edge text{fill:var(--mute);font-family:var(--sans)}
+#onto .edge.hi text{fill:var(--acc);font-weight:700}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.ontoinfo{min-height:48px;border-top:1px solid var(--line);padding-top:10px;margin-top:6px;font-size:13px}
+.vocab{margin-top:16px}
+.vocab .chips{display:flex;flex-wrap:wrap;gap:6px}
+.vocab button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.vocab button .num{color:var(--acc);margin-left:4px}
+.vocab button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.vlist{margin-top:8px;font-size:12px;color:var(--mute);min-height:22px}
+.fixfree{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+/* 6 harness */
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.pp{flex:1 1 100px;border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;background:var(--card);font-size:12px}
+.pp b{display:block;font-size:13px}
+.pp.gate{border-color:var(--stop)}
+.pp.gate.w{border-color:var(--warn)}
+.pp.human{background:var(--acc-faint);border-color:var(--acc-dim)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px;margin-top:14px}
+.rule{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rule .num{font-size:14px}
+.rule.s .num{color:var(--stop)}
+.rule.w .num{color:var(--warn)}
+.ai{margin-top:14px}
+/* 7 KAIT */
+.map{display:grid;gap:6px}
+.mrow{display:grid;grid-template-columns:minmax(110px,1fr) 24px minmax(140px,2fr);gap:8px;align-items:center}
+.mrow .card{padding:8px 12px;font-size:12px}
+.mrow .card b{font-size:13px;display:block}
+.mrow .arr{color:var(--acc);text-align:center}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:16px}
+.cols3 h3{font-size:13px;margin:0 0 6px}
+.cols3 ul{margin:0;padding-left:16px;font-size:12.5px}
+.cols3 li{margin-bottom:4px}
+.ft{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.ft a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header class="hd sa-only">
+  <div class="k">SOONCHUNHYANG UNIVERSITY 50TH · DIGITAL HISTORY MUSEUM</div>
+  <h1>디지털 역사관 아카이빙 방법론 한눈에 보기</h1>
+  <p>기록관리 표준을 뼈대로 쓰고, 틀리면 안 되는 값만 고정하고(온톨로지), 기계가 먼저 거른 뒤 사람이 승인하는(하네스) 방식. 자료가 연표와 이야기, 50년사 책이 되는 흐름은 세컨드 브레인의 4단계로 정리.</p>
+  <div class="note">시하기획 사내 검토용 초안 · 2026-12-18 · 대표 확정 전. 컬렉션 구성과 예시는 샘플이며 대학 기록 실태 조사 뒤 확정. 위쪽 단추를 누르면 갈래별로 볼 수 있음.</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="p1" aria-selected="true">전체 구조</button>
+  <button role="tab" data-t="p2">업무 흐름</button>
+  <button role="tab" data-t="p3">기록 체계</button>
+  <button role="tab" data-t="p4">세컨드 브레인</button>
+  <button role="tab" data-t="p5">온톨로지</button>
+  <button role="tab" data-t="p6">하네스</button>
+  <button role="tab" data-t="p7">KAIT 참고</button>
+</nav>
+
+<!-- 1 전체 구조 -->
+<section class="panel on" id="p1">
+  <h2>네 가지 개념을 한 층씩 쌓은 구조</h2>
+  <p class="lead">아래에서 위로 읽음. 층을 누르면 해당 설명으로 이동.</p>
+  <div class="stack">
+    <div class="layer out" data-go="p4"><b>결과: 디지털 역사관 ⇄ 50년사 책</b><span>같은 연표 항목과 인물·조직 정보를 웹과 책이 함께 씀. 한 곳에서 고치면 둘 다 맞음</span></div>
+    <div class="layer flow" data-go="p4"><b>세컨드 브레인: 자료가 이야기가 되는 흐름</b>
+      <div class="steps4"><i>모으기</i><i>→ 정리</i><i>→ 핵심 사실 뽑기</i><i>→ 이야기·책으로 쓰기</i></div></div>
+    <div class="two">
+      <div class="layer" data-go="p5"><b>온톨로지</b><span>틀리면 안 되는 값만 목록으로 고정. 공개 수준, 권리 상태, 기록끼리의 관계 등</span></div>
+      <div class="layer" data-go="p6"><b>하네스</b><span>기계 점검 규칙 10개가 먼저 거르고, 승인 담당이 확인한 뒤 공개. 모든 변경은 기록으로 남음</span></div>
+    </div>
+    <div class="layer" data-go="p3"><b>뼈대: 문헌정보·기록관리 표준</b><span>ISAD(G) 기록 기술 · ISAAR(CPF) 인물·조직 전거 · 기록군 > 시리즈 > 철 > 건 계층 · 다축 분류</span></div>
+    <div class="layer ref" data-go="p7"><b>참고: KAIT(한국문헌정보기술) 아카이빙 흐름</b><span>컨설팅 → 수집·정리 → 시스템 → 콘텐츠. 구성과 방법만 참고, 화면 디자인은 제외</span></div>
+  </div>
+  <div class="principles">
+    <div><span class="num">01</span>원본은 고치지 않음. 가림·축소는 이용본으로 따로</div>
+    <div><span class="num">02</span>사실 하나에 근거 하나 이상. 근거가 다르면 "확인 중"으로 남김</div>
+    <div><span class="num">03</span>출처를 지키는 분류는 하나, 찾는 길은 여러 개</div>
+    <div><span class="num">04</span>틀리면 안 되는 값은 고르게, 나머지는 글로</div>
+    <div><span class="num">05</span>기계가 먼저 거르고 사람이 승인. 누가 언제 했는지 남김</div>
+  </div>
+</section>
+
+<!-- 2 업무 흐름 -->
+<section class="panel" id="p2">
+  <h2>자료가 들어와서 공개되기까지 9단계</h2>
+  <p class="lead">단계를 누르면 하는 일, 담당, 남는 기록이 보임. 오른쪽 위 점은 작동 시안 반영 정도.</p>
+  <div class="flow9" id="flow9"></div>
+  <div class="grp"><span class="chip ok">● 시안에 있음</span><span class="chip warn">● 항목만 있음</span><span class="chip">● 문서·운영 과제</span></div>
+  <div class="detail" id="flowd"></div>
+</section>
+
+<!-- 3 기록 체계 -->
+<section class="panel" id="p3">
+  <h2>출처로 한 번 묶고, 찾는 길은 다섯 갈래</h2>
+  <p class="lead">왼쪽은 누가 만든 기록인지 지키는 계층(하나만), 오른쪽은 한 자료를 찾는 여러 길. 예시 번호와 묶음은 샘플.</p>
+  <div class="hier">
+    <div>
+      <div class="lab" style="margin-bottom:8px">기록 계층 (ISAD(G) 기술 단계)</div>
+      <div class="tree">
+        <div class="lv"><div class="bar"></div><div><code>C01</code> <b>기록군</b><p>한 생산 주체의 기록 전체. 예: 순천향대학교 기록, 학교법인 기록, 구술 기록, 개인 기증 기록</p></div></div>
+        <div class="lv"><div class="bar"></div><div><code>C01-02</code> <b>시리즈</b><p>같은 업무·형태로 묶인 기록. 예: 사진</p></div></div>
+        <div class="lv"><div class="bar"></div><div><code>C01-02-01</code> <b>철</b><p>한 행사처럼 실제로 함께 묶인 것. 예: 개교와 1978년 행사</p></div></div>
+        <div class="lv"><div class="bar"></div><div><code>SCH-PH-000001</code> <b>건</b><p>자료 한 건. 번호는 저장할 때 자동으로 붙고 바뀌지 않음</p></div></div>
+      </div>
+      <div class="card" style="margin-top:12px;font-size:12.5px">
+        <b style="font-size:13px">자료 한 건의 설명 항목 (ISAD(G) 영역)</b><br>
+        <span class="chip acc">식별</span><span class="chip acc">배경</span><span class="chip acc">내용과 구조</span><span class="chip acc">접근과 이용 조건</span><span class="chip acc">관련 자료</span><span class="chip acc">주기</span><span class="chip acc">기술 통제</span>
+        <div class="lab" style="margin-top:6px">새로 넣은 항목: 수집 경위, 원본 형태, 디지털화 정보, 소속 컬렉션</div>
+      </div>
+    </div>
+    <div>
+      <div class="lab" style="margin-bottom:8px">다축 분류: 한 자료, 다섯 갈래로 찾기</div>
+      <div class="axes">
+        <div class="card center"><span class="k">자료(건)</span><b>개교 기념 사진 한 장 (예시)</b><span class="lab">SCH-PH-000001</span></div>
+        <div class="card"><span class="k">출처 · 하나만</span><b>컬렉션</b><span class="lab">기록군 > 시리즈 > 철</span></div>
+        <div class="card"><span class="k">형태 · 하나만</span><b>사진</b><span class="lab">사진, 문서, 간행물, 영상·음성, 구술, 박물, 홈페이지 공개 자료</span></div>
+        <div class="card"><span class="k">시대 · 자동 계산</span><b>개교기 구간 (예시)</b><span class="lab">교명·학제 변천 기준. "생산 시기 미상"도 값으로 둠</span></div>
+        <div class="card"><span class="k">주제어 · 여러 개</span><b>개교, 캠퍼스</b><span class="lab">정해진 목록에서만 고름. 다른 표기로도 찾힘</span></div>
+        <div class="card" style="grid-column:1/-1"><span class="k">사람·조직·공간 · 여러 개 (전거)</span><b>인물, 조직, 공간 레코드에 연결</b><span class="lab">이름이 바뀌어도 한 레코드로 이음: 순천향의과대학 → 순천향대학 → 순천향대학교. 한쪽에서 이으면 양쪽 화면에 보임</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px;font-size:12.5px">
+    <b style="font-size:13px">공개와 권리</b>
+    <div style="margin-top:4px"><span class="chip ok">공개</span><span class="chip warn">제한 공개 · 제목과 시기만</span><span class="chip stop">비공개 · 주소를 알아도 안 열림</span></div>
+    <div class="lab" style="margin-top:4px">권리 상태 6종(대학 보유, 권리자 허락, 저작권 만료·공공저작물, 외부 공개 자료, 확인 중, 권리 미확보)을 자료마다 표시. 이용 조건 문구는 대학과 확정</div>
+  </div>
+</section>
+
+<!-- 4 세컨드 브레인 -->
+<section class="panel" id="p4">
+  <h2>모으고, 정리하고, 뽑고, 쓴다</h2>
+  <p class="lead">세컨드 브레인(Tiago Forte, Building a Second Brain)의 4단계를 대학 기록에 옮긴 것. 위로 갈수록 양은 줄고 사람의 판단은 늘어남.</p>
+  <div class="fun" id="fun">
+    <div class="row"><div class="nm">모으기<small>Capture</small></div><div class="bx" data-w="100"><b>원본 자료를 원장에 등록</b><p>부서 이관, 기증, 구술, 웹 수집. 원본은 그대로 보존 · 사람 판단: 무엇을 받을지(수집 정책)</p></div></div>
+    <div class="row"><div class="nm">정리<small>Organize</small></div><div class="bx" data-w="78"><b>출처로 한 번, 찾는 길로 여러 번 분류</b><p>컬렉션, 형태, 시대, 주제어, 인물·조직·공간 연결 · 사람 판단: 묶음 구성</p></div></div>
+    <div class="row"><div class="nm">뽑기<small>Distill</small></div><div class="bx" data-w="56"><b>자료에서 핵심 사실을 연표 항목으로</b><p>항목마다 근거 자료 필수. 근거가 다르면 "확인 중" · 시안: 공개 자료 기반 연표 351건</p></div></div>
+    <div class="row"><div class="nm">쓰기<small>Express</small></div><div class="bx" data-w="36"><b>이야기·50년사·전시</b><p>본문에 연표·인물·자료를 끼워 넣어 인용 · 사람 판단: 무엇을 강조할지</p></div></div>
+  </div>
+  <div class="hand"><span>기계가 돕는 몫</span><span class="ln"></span><span>사람이 판단하는 몫</span></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div class="card"><b>양방향 연결</b><div class="lab">자료에 인물을 한 번 달면 인물 화면에도 그 자료가 보임. 세컨드 브레인의 역링크와 같은 동작</div></div>
+    <div class="card"><b>웹과 책이 같은 사실을 씀</b><div class="lab">원고에서 고친 사실은 원장에서 고침. 연표·인물에 "50년사 쪽"을 적으면 웹에서 책의 그 쪽이 열림</div></div>
+  </div>
+</section>
+
+<!-- 5 온톨로지 -->
+<section class="panel" id="p5">
+  <h2>기록 7종과 그 관계만 고정</h2>
+  <p class="lead">판단 기준: "사람마다 다르게 해석하면 문제가 생기는가?" 그렇다면 고정, 아니면 자유롭게 글로. 상자를 누르면 관계가 보임.</p>
+  <svg id="onto" role="img" aria-label="기록 종류와 관계도"></svg>
+  <div class="ontoinfo" id="ontoinfo"><span class="lab">상자를 눌러 보세요.</span></div>
+  <div class="vocab">
+    <div class="lab" style="margin-bottom:6px">통제 값: 손으로 칠 수 없고 목록에서만 고름 (누르면 값 보기)</div>
+    <div class="chips" id="vchips"></div>
+    <div class="vlist" id="vlist"></div>
+  </div>
+  <div class="fixfree">
+    <div class="card"><b>고정하는 것</b><div class="lab">기록의 종류, 관계, 통제 값, 핵심 사실(개교일 1978-03-01, 교명 변천, 역대 학장·총장 대수와 재임 기간)</div></div>
+    <div class="card"><b>글로 두는 것</b><div class="lab">설명문, 이야기 본문, 사진 설명. 편찬팀이 자유롭게 씀</div></div>
+    <div class="card"><b>한곳에만 정의</b><div class="lab">이용 안내의 "기록 체계" 표는 시스템의 값을 그대로 읽어 보여 줌. 문서와 시스템이 어긋나지 않음</div></div>
+  </div>
+</section>
+
+<!-- 6 하네스 -->
+<section class="panel" id="p6">
+  <h2>기계가 먼저 거르고, 사람이 승인하고, 기록이 남는다</h2>
+  <p class="lead">사람이 매번 붙어 있지 않아도 일이 바르게 흘러가게 하는 장치. 반복 점검은 시스템이, 의도와 예외는 사람이 판단.</p>
+  <div class="pipe">
+    <div class="pp"><b>입력</b>작성 중 상태로 저장 시도</div>
+    <div class="pp gate"><b>저장 검사</b><span class="chip stop">H1~H3 막음</span></div>
+    <div class="pp gate w"><b>기록 점검</b><span class="chip warn">H4~H10 경고</span></div>
+    <div class="pp human"><b>사람 확인</b>입력 담당이 고침</div>
+    <div class="pp human"><b>승인</b>승인 담당만 공개 가능</div>
+    <div class="pp"><b>공개</b>방문자 화면</div>
+    <div class="pp"><b>변경 이력</b>누가, 언제, 무엇을</div>
+  </div>
+  <div class="rules" id="rules"></div>
+  <div class="card ai"><b>AI를 쓸 자리 (본 구축, 대학 합의 후)</b><div class="lab">사진 설명 초안, 문서 글자 인식, 목록 정리 초안. AI 결과는 늘 "작성 중"으로 들어가 위 점검과 사람 승인을 거침. 대학 비공개 자료는 합의 전 외부 AI로 처리하지 않음</div></div>
+</section>
+
+<!-- 7 KAIT -->
+<section class="panel" id="p7">
+  <h2>KAIT에서 가져온 것, 새로 설계한 것</h2>
+  <p class="lead">kait.co.kr의 사업 소개와 KAIT 사업실적에 있는 아카이브 5곳(서울과기대, 연세대, 춘천, 국립세계문자박물관, KB)의 공개 화면을 2026-12-18에 확인. 고려대·명지대는 접속 실패.</p>
+  <div class="map">
+    <div class="mrow"><div class="card"><b>기록관리 컨설팅</b>체계·분류 기준 수립</div><div class="arr">→</div><div class="card"><b>착수 단계 과업</b>기록 실태 조사, 수집 정책서</div></div>
+    <div class="mrow"><div class="card"><b>수집 및 정리</b>수집 정책, 구술 채록, 실물 정리</div><div class="arr">→</div><div class="card"><b>수집 경위 8종, 원본 형태 7종</b>구술·기증은 기록군으로 따로</div></div>
+    <div class="mrow"><div class="card"><b>시스템 구축</b>입수·보존·활용, ISAD(G)·ISAAR(CPF)</div><div class="arr">→</div><div class="card"><b>공개 소프트웨어 원장</b>계층, 전거, 공개 수준을 데이터 구조로</div></div>
+    <div class="mrow"><div class="card"><b>콘텐츠 개발</b>타임라인, 장소, 컬렉션, 전시, 편찬</div><div class="arr">→</div><div class="card"><b>연표·이야기·캠퍼스·50년사</b>연표는 항목마다 근거 자료</div></div>
+  </div>
+  <div class="cols3">
+    <div class="card"><h3>가져온 것</h3><ul><li>교명 변천 기준 시대 축과 "생산 시기 미상"</li><li>조직도 기반 출처 축, 캠퍼스 건물 단위 분류</li><li>철·건 구분, 컬렉션으로 찾기</li><li>인물·단체 전거(대표명, 다른 이름, 생몰, 직책)</li><li>자료별 이용 안내, 고해상 신청 분리</li><li>사진 일괄 등록, 구술자 관리 개념</li></ul></div>
+    <div class="card"><h3>새로 설계한 것</h3><ul><li>자료마다 공개·제한 공개·비공개 표시 (다섯 곳 모두 없음)</li><li>권리 상태 6종과 저장 단계 차단</li><li>근거 자료가 달린 연표</li><li>기계 점검 규칙 10개</li><li>웹과 50년사 책의 쪽 연결</li></ul></div>
+    <div class="card"><h3>따르지 않은 것</h3><ul><li>화면 디자인: 디자인팀 선정안으로 따로</li><li>상용 솔루션: 공개 소프트웨어로 대학 소유</li><li>이메일 위주의 이용 신청: 화면 안 신청으로 개선 검토</li></ul></div>
+  </div>
+</section>
+
+<footer class="ft sa-only">
+  시하기획 · 순천향대학교 50주년 디지털 역사관 제안 준비용 사내 검토 자료 · 2026-12-18<br>
+  참고 표준: ICA ISAD(G), ICA ISAAR(CPF), ICA RiC(Records in Contexts) · KAIT 내용은 공개 웹 페이지 기준이며 KAIT와 무관한 자료임<br>
+  <a href="method.html">문서로 읽기(전체 본문)</a>
+</footer>
+
+<script>
+(function(){
+var root=document.documentElement;
+if(!getComputedStyle(root).getPropertyValue('--background').trim()) root.classList.add('sa');
+// tabs
+var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+function show(id){tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===id)});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)});
+  if(id==='p4')grow(); if(id==='p5')drawOnto(); if(location.hash!=='#'+id&&root.classList.contains('sa'))history.replaceState(null,'','#'+id);}
+tabs.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelectorAll('[data-go]').forEach(function(el){el.onclick=function(){show(el.dataset.go);window.scrollTo({top:0,behavior:'smooth'})}});
+// flow
+var F=[
+ ['수집 정책','무엇을, 왜, 어디서 모을지 정함','편찬팀 + 대학 기록 담당','수집 정책서, 수집 대상 목록','no','문서'],
+ ['수집','부서 이관, 기증, 구술 채록, 웹 수집, 대여 복제','편찬팀','인수 목록, 기증 약정서, 구술 동의서','part','수집 경위 항목'],
+ ['정리','실물 정리, 묶음(철) 구성, 목록 작성','기록 정리 인력','정리 목록, 컬렉션 구성안','yes','컬렉션(기록 계층) 화면'],
+ ['디지털화','보존본(무손실)과 이용본(웹용)을 따로 만듦','스캔 인력','보존 파일, 이용 파일, 디지털화 기록','part','원본 형태, 디지털화 정보 항목'],
+ ['기술','항목 입력, 전거 연결, 주제어 부여','입력 담당','원장 레코드(작성 중)','yes','관리자 입력 화면'],
+ ['점검','기계 점검 규칙 통과 여부, 확인 필요 메모 처리','시스템 + 입력 담당','점검 결과','yes','관리자 "기록 점검" 화면'],
+ ['승인','내용·공개 수준·권리 확인 후 공개','승인 담당','승인 이력','yes','승인 절차, 권한 분리'],
+ ['활용','연표, 이야기, 50년사 원고, 전시','편찬팀','이야기, 책 쪽 연결','yes','연표·이야기·50년사 화면'],
+ ['보존','원본 보관, 이중 백업, 파일 고정값 확인','운영 담당','백업 기록','no','본 구축 과제']];
+var fw=document.getElementById('flow9'),fd=document.getElementById('flowd');
+F.forEach(function(s,i){var b=document.createElement('button');b.className='st'+(i===2?' on':'');
+ b.innerHTML='<span class="dot '+(s[4]==='yes'?'':s[4])+'"></span><span class="num">'+(i+1)+'</span><b>'+s[0]+'</b><small>'+(i<1?'준비':i<4?'모으고 정리':i<7?'입력·점검·승인':'활용·보존')+'</small>';
+ b.onclick=function(){fw.querySelectorAll('.st').forEach(function(x){x.classList.remove('on')});b.classList.add('on');fdet(i)};fw.appendChild(b)});
+function fdet(i){var s=F[i];fd.innerHTML='<div><div class="lab">'+(i+1)+'단계 · 하는 일</div><div class="v"><b>'+s[0]+'</b>: '+s[1]+'</div></div><div><div class="lab">담당(안)</div><div class="v">'+s[2]+'</div></div><div><div class="lab">남는 기록</div><div class="v">'+s[3]+'</div></div><div><div class="lab">작동 시안</div><div class="v">'+s[5]+'</div></div>'}
+fdet(2);
+// funnel
+var grown=false;function grow(){if(grown)return;grown=true;document.querySelectorAll('#fun .bx').forEach(function(b,i){setTimeout(function(){b.style.width=b.dataset.w+'%'},60+i*120)})}
+// rules
+var R=[['H1','s','공개인데 권리가 확인되지 않은 자료','저장 거부'],['H2','s','제한 공개인데 사유가 없는 자료','저장 거부'],['H3','s','공개인데 개인정보가 보이는 자료','저장 거부'],
+['H4','w','얼굴이 나오는데 동의서가 없는 공개 자료','점검 목록'],['H5','w','컬렉션을 정하지 않은 자료','점검 목록'],['H6','w','수집 경위가 "확인 중"인 자료','점검 목록'],['H7','w','생산 시기가 비어 있는 자료','점검 목록'],
+['H8','w','근거 자료가 없는 연표 항목','점검 목록'],['H9','w','근거 자료가 없는 인물·조직','점검 목록'],['H10','w','어디에도 이어지지 않은 자료(근거로 쓰인 것은 제외)','점검 목록']];
+document.getElementById('rules').innerHTML=R.map(function(r){return '<div class="rule '+r[1]+'"><span class="num">'+r[0]+'</span><div>'+r[2]+'<br><span class="chip '+(r[1]==='s'?'stop':'warn')+'">'+(r[1]==='s'?'막음 · ':'경고 · ')+r[3]+'</span></div></div>'}).join('');
+// vocab
+var V=[['공개 수준',['공개','제한 공개','비공개']],['권리 상태',['대학 보유','권리자 허락 받음','저작권 만료 또는 공공저작물','외부 공개 자료(주소만 제공)','확인 중','권리 미확보']],
+['기술 단계',['기록군','시리즈','하위 시리즈','철']],['수집 경위',['부서 이관','기증','구입','대여 복제','구술 채록','웹 공개 자료 수집','편찬 과정에서 생산','확인 중']],
+['원본 형태',['종이 문서','사진 인화지','필름·슬라이드','처음부터 디지털','녹음·녹화 매체','실물','확인 중']],['연표 구분',['조직·제도','총장·이사장','교육·학사','사업·연구·산학','병원·의료','시설·캠퍼스','국제교류','평가·수상']],
+['조직이 이어진 방식',['이름 변경','승격','통합','분리','재출범','기타']],['자료와 인물의 관계',['자료에 나온 사람','만든 사람(촬영·작성)','기증한 사람','기타']]];
+var vc=document.getElementById('vchips'),vl=document.getElementById('vlist');
+V.forEach(function(v,i){var b=document.createElement('button');b.innerHTML=v[0]+'<span class="num">'+v[1].length+'</span>';b.onclick=function(){vc.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');vl.innerHTML='<b style="color:var(--ink)">'+v[0]+'</b>: '+v[1].map(function(x){return '<span class="chip">'+x+'</span>'}).join('')};vc.appendChild(b)});
+// ontology graph
+var N={item:['자료(건)','사진·문서·구술 한 건'],col:['컬렉션','기록군·시리즈·철'],ev:['연표 항목','핵심 사실 카드'],per:['인물','전거 레코드'],org:['조직','전거 레코드'],pl:['공간','건물·터'],st:['이야기','연재·50년사 꼭지']};
+var E=[['item','col','속함','자료는 하나의 컬렉션에 속함(출처를 지키는 분류)'],['col','org','생산 조직','컬렉션은 그 기록을 만든 조직을 가리킴'],['item','ev','근거','자료는 연표 항목의 근거가 됨. 근거 없는 연표는 경고(H8)'],
+['item','per','등장·작성·기증','자료에 나온 사람, 만든 사람, 기증한 사람'],['item','pl','관련 공간','자료가 담고 있는 건물·터'],['per','org','재임','인물은 조직에서 직위·대수·기간으로 재임'],
+['org','org','이어짐','이름 변경·승격·통합·분리·재출범. 이름이 바뀌어도 한 줄로 이어짐'],['st','item','인용','이야기는 자료를 본문에 인용'],['st','ev','인용','이야기는 연표 항목을 인용'],['st','per','인용','이야기는 인물을 인용']];
+var L={w:{vb:[760,420],nw:150,nh:52,fs:14,p:{col:[120,80],pl:[380,60],ev:[640,80],item:[380,200],org:[120,330],per:[380,340],st:[640,330]}},
+       n:{vb:[360,640],nw:124,nh:50,fs:13,p:{pl:[180,46],col:[78,150],ev:[282,150],item:[180,270],org:[78,420],st:[282,420],per:[180,560]}}};
+var svg=document.getElementById('onto'),sel=null,NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function drawOnto(){
+ var wide=svg.parentNode.clientWidth>=560,c=L[wide?'w':'n'];svg.setAttribute('viewBox','0 0 '+c.vb[0]+' '+c.vb[1]);svg.style.maxWidth=wide?'880px':'420px';svg.innerHTML='';
+ var eg=el('g',{},svg),ng=el('g',{},svg);
+ E.forEach(function(e,i){var a=c.p[e[0]],b=c.p[e[1]],g=el('g',{class:'edge','data-a':e[0],'data-b':e[1]},eg),d,mx,my;
+  if(e[0]===e[1]){var x=a[0],y=a[1]+c.nh/2;d='M'+(x-24)+' '+y+' C'+(x-34)+' '+(y+46)+' '+(x+34)+' '+(y+46)+' '+(x+24)+' '+y;mx=x;my=y+36;}
+  else{var dx=b[0]-a[0],dy=b[1]-a[1];d='M'+a[0]+' '+a[1]+' C'+(a[0]+dx*.25)+' '+(a[1]+dy*.05)+' '+(b[0]-dx*.25)+' '+(b[1]-dy*.05)+' '+b[0]+' '+b[1];mx=a[0]+dx/2;my=a[1]+dy/2;}
+  el('path',{d:d},g);var fs=c.fs-3,w=e[2].length*fs+10;el('rect',{x:mx-w/2,y:my-fs*.8,width:w,height:fs*1.6,rx:4},g);var t=el('text',{x:mx,y:my+fs*.35,'text-anchor':'middle','font-size':fs},g);t.textContent=e[2];});
+ Object.keys(N).forEach(function(k){var p=c.p[k],g=el('g',{class:'node','data-k':k,tabindex:0},ng);
+  el('rect',{x:p[0]-c.nw/2,y:p[1]-c.nh/2,width:c.nw,height:c.nh,rx:10},g);
+  var t=el('text',{x:p[0],y:p[1]-3,'text-anchor':'middle','font-size':c.fs,class:'t'},g);t.textContent=N[k][0];
+  var s=el('text',{x:p[0],y:p[1]+c.fs,'text-anchor':'middle','font-size':c.fs-3,class:'s'},g);s.textContent=N[k][1];
+  g.onclick=function(){pick(k)};g.onkeydown=function(ev){if(ev.key==='Enter')pick(k)};});
+ if(sel)pick(sel,true);
+}
+function pick(k,keep){if(!keep&&sel===k)k=null;sel=k;var info=document.getElementById('ontoinfo');
+ svg.querySelectorAll('.node').forEach(function(n){var kk=n.dataset.k,lk=!k||kk===k||E.some(function(e){return (e[0]===k&&e[1]===kk)||(e[1]===k&&e[0]===kk)});n.classList.toggle('sel',kk===k);n.classList.toggle('dim',!lk)});
+ svg.querySelectorAll('.edge').forEach(function(g){var on=k&&(g.dataset.a===k||g.dataset.b===k);g.classList.toggle('hi',!!on);g.classList.toggle('dim',!!k&&!on)});
+ if(!k){info.innerHTML='<span class="lab">상자를 눌러 보세요.</span>';return}
+ var rel=E.filter(function(e){return e[0]===k||e[1]===k});
+ info.innerHTML='<b>'+N[k][0]+'</b> <span class="lab">'+N[k][1]+'</span><div style="margin-top:4px">'+rel.map(function(e){return '<span class="chip acc">'+N[e[0]][0]+' → '+N[e[1]][0]+'</span> '+e[3]}).join('<br>')+'</div>';}
+if(window.ResizeObserver)new ResizeObserver(function(){if(document.getElementById('p5').classList.contains('on'))drawOnto()}).observe(document.getElementById('p5'));
+var h=location.hash.replace('#','');if(/^p[1-7]$/.test(h))show(h);
+})();
+</script>
+</body>
+</html>

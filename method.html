@@ -1,0 +1,174 @@
+<!doctype html><html lang="ko"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>순천향대 디지털 역사관 아카이빙 방법론 설계 (v0.2)</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:#1d2330;background:#f5f6f8;line-height:1.65;font-size:15.5px}
+.top{background:#1d2330;color:#fff;padding:10px 24px;font-size:13.5px;display:flex;gap:16px;flex-wrap:wrap}.top a{color:#cfe0ff;text-decoration:none}.top a:hover{text-decoration:underline}
+main{max-width:1080px;margin:0 auto;padding:28px 24px 80px;background:#fff;min-height:100vh}
+h1{font-size:26px;line-height:1.35;margin:8px 0 12px}h2{font-size:20px;margin:44px 0 12px;padding-top:14px;border-top:2px solid #1d2330}h3{font-size:16.5px;margin:28px 0 8px}h4{font-size:15px;margin:20px 0 6px}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:22px}li{margin:4px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d9dde4;padding:7px 9px;vertical-align:top;text-align:left}th{background:#eef1f5;white-space:nowrap}
+tbody tr:nth-child(even){background:#fafbfc}
+blockquote{margin:14px 0;padding:10px 16px;background:#f3f6fb;border-left:4px solid #5b7db1;font-size:14.5px}blockquote p{margin:4px 0}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:.92em;font-family:ui-monospace,Menlo,monospace;word-break:break-all}pre{background:#eef1f5;padding:12px;overflow-x:auto;border-radius:6px}
+img{max-width:100%;height:auto;border:1px solid #d9dde4;margin:8px 0}a{color:#1a56a6}
+nav.toc{background:#f5f6f8;border:1px solid #d9dde4;padding:12px 18px;margin:16px 0;font-size:14px;border-radius:6px}nav.toc b{display:block;margin-bottom:4px}nav.toc a{display:inline-block;margin:2px 14px 2px 0;text-decoration:none}
+hr{border:0;border-top:1px solid #d9dde4;margin:24px 0}
+@media print{body{background:#fff;font-size:11pt}.top,nav.toc{display:none}main{max-width:none;padding:0}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><div class="top"><a href="index.html">← 한눈에 보기로</a><span>순천향대 50주년 디지털 역사관 · 시하기획 사내 검토용 초안 · 2026-12-18</span></div><main><h1 id="s1">순천향대 디지털 역사관 아카이빙 방법론 설계 (v0.2)</h1><nav class="toc"><b>차례</b><a href="#s2">0. 한 장 요약</a><a href="#s3">1. KAIT 분석에서 가져온 것</a><a href="#s7">2. 설계 원칙 5개</a><a href="#s8">3. 기록 체계 (문헌정보·기록관리 방법론)</a><a href="#s14">4. 업무 흐름 (체계 설계)</a><a href="#s15">5. 세컨드 브레인 적용 (자료가 책이 되기까지)</a><a href="#s16">6. 온톨로지 적용 (틀리면 안 되는 것만 고정)</a><a href="#s17">7. 하네스 적용 (기계 점검 → 사람 승인 → 기록)</a><a href="#s18">8. 웹과 50년사 책을 하나로</a><a href="#s19">9. 확인 필요와 한계</a><a href="#s20">참고</a></nav>
+<p>작성 2026-12-18 · 시하기획 사내 검토용 초안 · 대표 확정 전</p>
+<h2 id="s2">0. 한 장 요약</h2>
+<ul><li>
+결론: 기록관리 표준(ISAD(G) 기술, ISAAR(CPF) 전거)을 뼈대로 쓰고 그 위에 "틀리면 안 되는 값만 고정"(온톨로지)과 "기계가 먼저 거르고 사람이 승인"(하네스)을 얹는 방식. 자료가 연표, 이야기, 50년사 원고로 이어지는 흐름은 세컨드 브레인의 수집·정리·추출·표현 4단계로 설명
+</li><li>
+KAIT에서 가져온 것: 기록관리 전 과정을 컨설팅 → 수집·정리 → 시스템 → 콘텐츠로 나누는 사업 구조, 입수·보존·활용 흐름, 기록군·시리즈·철·건 계층, 인물·조직 전거, 다축 분류(형태·출처·주제·시대·장소). 화면 디자인은 참고하지 않음
+</li><li>
+KAIT 사례에 없던 것(새로 설계): 자료마다 공개 수준 3단계와 권리 상태 표시, 근거 자료가 달린 연표, 기계 점검 규칙 10개, 50년사 쪽 연결
+</li><li>
+시안 반영: 컬렉션(기록 계층) 화면, 자료 상세의 ISAD(G) 영역 구분, 수집 경위·원본 형태·디지털화 정보 항목, 아카이브의 컬렉션·시대·"생산 시기 미상" 필터, 이용 안내의 기록 체계 표, 관리자 기록 점검 화면. 자동 시험 27개 통과(2026-12-18)
+</li><li>
+남은 일: 대학 기록 실태 조사 뒤 실제 기록군 확정, 구술 채록 절차와 동의서 양식, 사진 일괄 등록, 보존 파일 고정값(체크섬) 관리, 대학과 공개 기준 합의
+</li></ul>
+<h2 id="s3">1. KAIT 분석에서 가져온 것</h2>
+<h3 id="s4">1.1 KAIT가 말하는 아카이빙 흐름 (사이트 「사업소개」 기준)</h3>
+<div class="tw"><table><thead><tr><th>단계</th><th>KAIT 표현</th><th>하는 일(KAIT 페이지 요지)</th><th>디지털 역사관에 옮긴 방식</th></tr></thead><tbody><tr><td>1</td><td>기록관리 컨설팅</td><td>현황 파악, 기록관리 체계·분류체계·관리 기준 수립</td><td>착수 단계 "기록 실태 조사와 수집 정책" 과업으로 둠</td></tr><tr><td>2</td><td>수집 및 정리</td><td>수집 주제·목적·대상 분석, 수집 정책·매뉴얼, 구술 채록, 실물 정리, DB 구축, 보존 처리</td><td>수집 경위 8종(확인 중 포함), 원본 형태, 디지털화 정보 항목. 구술·기증은 기록군으로 따로 둠</td></tr><tr><td>3</td><td>시스템 구축</td><td>아카이브시스템(감어인M): 입수-보존-활용 흐름, ISAD(G)·ISAAR(CPF) 기반</td><td>Wagtail 원장에 계층·전거·공개 수준을 넣음. 상용 솔루션 대신 공개 소프트웨어로 구현</td></tr><tr><td>4</td><td>콘텐츠 개발</td><td>디지털 아카이브, 타임라인, 장소, 컬렉션 시각화, 온라인 전시, 편찬</td><td>연표(한 해씩 보기), 이야기, 캠퍼스 과거·현재, 50년사 쪽 연결</td></tr></tbody></table></div>
+<ul><li>
+출처: kait.co.kr 「사업소개」, 「기록관리 컨설팅」, 「수집 및 정리」, 「시스템 구축」, 「콘텐츠 개발」, 「아카이브시스템 감어인M」, 「구술기록관리시스템 감어인O」, 「사진관리시스템 감어인P」 (2026-12-18 열람)
+</li><li>
+감어인P(사진)의 특징으로 적힌 "같은 행사에서 사진이 대량으로 나오는 특성을 고려한 일괄 업로드·일괄 메타데이터 등록", "초상권·라이선스 정보 관리"는 대학 사진 이관에 그대로 필요한 기능. 시안에는 초상권 표시만 있고 일괄 등록은 본 구축 과제
+</li><li>
+감어인O(구술)의 "예비 구술자 관리", "구술자 전거", "접촉 기록(case file)"은 50년사 구술 채록 계획에 반영할 항목
+</li></ul>
+<h3 id="s5">1.2 KAIT가 만든 아카이브 5곳의 구성 </h3>
+<ul><li>
+대상: KAIT 「사업실적 &gt; 아카이브시스템」 목록에 있는 서울과학기술대 역사기록관, 연세대 기록관, 춘천디지털기록관, 국립세계문자박물관 오픈아카이브, KB 디지털 아카이브. 고려대·명지대는 접속 실패로 확인 못 함
+</li><li>
+반복되는 구성: 형태 분류(문서·간행물·사진·시청각·박물·구술), 출처·주제·시대·장소 다축 분류, "미상" 값을 분류값으로 둠, 메인 추천 검색어와 최신 자료, 스토리·온라인 전시, 연표, 상세의 관련 기록
+</li><li>
+다섯 곳 모두 없던 것: 공개 구분(공개·부분 공개·비공개) 표시, 오픈 API. 이용 신청과 기증은 안내문과 이메일 접수
+</li><li>
+대학 사례에서 특히 가져올 것
+<ul><li>
+서울과기대: 교명 변천 기준 시대 축과 "생산 시기 미상", 조직도 기반 출처 축, 캠퍼스 건물 단위 주제
+</li><li>
+연세대: 철과 건 구분, 철 번호, 콜렉션·수집원으로 찾기
+</li><li>
+세계문자박물관: 인물·단체 전거(대표명, 다른 이름, 생몰, 직책, 개요)
+</li><li>
+춘천: 분류값마다 건수 표시, 상세의 이용 안내 문구, 고해상 신청 분리
+</li></ul>
+</li></ul>
+<h3 id="s6">1.3 KAIT를 그대로 따르지 않은 것</h3>
+<div class="tw"><table><thead><tr><th>항목</th><th>KAIT 사례</th><th>이 설계</th><th>이유</th></tr></thead><tbody><tr><td>화면 디자인</td><td>기관별 상이</td><td>참고 안 함</td><td>대표 지시. 디자인은 디자인팀 선정안(A-2, B-3, C-3)으로</td></tr><tr><td>공개 구분</td><td>표시 없음</td><td>자료마다 공개·제한 공개·비공개</td><td>제안요청서의 공개 제어 요구. 개인정보·초상권 자료가 섞임</td></tr><tr><td>연표와 근거</td><td>연표에 근거 연결이 안 보이는 곳 있음</td><td>연표 항목마다 근거 자료 필수(없으면 경고 H8)</td><td>50년사 원고와 같은 사실을 쓰기 때문</td></tr><tr><td>시스템</td><td>상용 솔루션(감어인 시리즈)</td><td>공개 소프트웨어(Django·Wagtail)</td><td>예산과 대학 소유 원칙.</td></tr></tbody></table></div>
+<h2 id="s7">2. 설계 원칙 5개</h2>
+<ol><li>
+원본은 고치지 않는다. 고친 것은 이용본으로 따로 만든다(가림 처리, 해상도 축소)
+</li><li>
+사실 하나에 근거 하나 이상. 근거끼리 다르면 지우지 않고 "확인 중"으로 남긴다
+</li><li>
+출처(누가 만든 기록인가)를 지키는 분류는 하나, 찾기 위한 분류는 여러 개
+</li><li>
+틀리면 안 되는 값은 목록에서 고르게 하고 나머지는 글로 쓰게 한다
+</li><li>
+기계가 먼저 거르고 사람이 승인한다. 승인한 사람과 시각은 기록으로 남는다
+</li></ol>
+<h2 id="s8">3. 기록 체계 (문헌정보·기록관리 방법론)</h2>
+<h3 id="s9">3.1 기록 단위와 번호</h3>
+<div class="tw"><table><thead><tr><th>단위</th><th>뜻</th><th>예시</th><th>번호 규칙</th><th>구현</th></tr></thead><tbody><tr><td>기록군</td><td>한 생산 주체의 기록 전체</td><td>순천향대학교 기록, 학교법인 동은학원 기록, 구술 기록, 개인 기증 기록</td><td>C01</td><td>시안 반영</td></tr><tr><td>시리즈</td><td>같은 업무·형태로 묶인 기록</td><td>사진, 행정 문서, 홈페이지 공개 화면</td><td>C01-02</td><td>시안 반영</td></tr><tr><td>하위 시리즈</td><td>시리즈를 다시 나눈 것</td><td>단과대학별 사진</td><td>C01-02-03</td><td>단계만 준비</td></tr><tr><td>철</td><td>한 행사·한 장소처럼 실제로 함께 묶인 것</td><td>개교와 1978년 행사</td><td>C01-02-01</td><td>시안 반영</td></tr><tr><td>건</td><td>자료 한 건</td><td>사진 한 장, 문서 한 부</td><td>SCH-PH-000001(유형 2자 + 일련번호)</td><td>기존 시안부터 있음</td></tr></tbody></table></div>
+<ul><li>
+건 번호는 저장할 때 자동으로 붙고 바뀌지 않음. 자료 주소도 이 번호로 고정
+</li><li>
+컬렉션 번호는 주소에 쓰이므로 정한 뒤 바꾸지 않음. 단계는 위로 거꾸로 붙일 수 없음(시스템이 막음)
+</li><li>
+시안의 기록군 4개와 시리즈는 예시. 착수 후 기록 실태 조사로 확정
+</li></ul>
+<h3 id="s10">3.2 다축 분류 (찾는 길을 여러 개로)</h3>
+<div class="tw"><table><thead><tr><th>축</th><th>값</th><th>성격</th><th>화면</th></tr></thead><tbody><tr><td>출처</td><td>컬렉션(기록군 &gt; 시리즈 &gt; 철)</td><td>하나만 고름. 출처를 지키는 분류</td><td>컬렉션 화면, 아카이브 필터</td></tr><tr><td>형태</td><td>사진, 문서, 간행물, 영상·음성, 구술, 박물·기념품, 홈페이지 공개 자료</td><td>하나만 고름</td><td>아카이브 유형 칩</td></tr><tr><td>시대</td><td>교명·학제 변천 기준 6구간(시안) + 생산 시기 미상</td><td>연도에서 자동 계산</td><td>아카이브 필터, 연표 시대 띠</td></tr><tr><td>주제어</td><td>통제 어휘(개교, 연혁, 설립자, 총장·학장, 법인, 병원, 캠퍼스 등)</td><td>여러 개. 목록에서만 고름. 다른 표기로도 찾힘</td><td>아카이브 필터</td></tr><tr><td>사람·조직·공간</td><td>전거 레코드</td><td>여러 개. 한쪽에서 이으면 양쪽에 보임</td><td>상세의 관련 항목</td></tr></tbody></table></div>
+<h3 id="s11">3.3 기술 항목: ISAD(G) 영역과 시안 항목</h3>
+<div class="tw"><table><thead><tr><th>ISAD(G) 영역</th><th>시안 항목</th><th>방문자 공개</th><th>구현</th></tr></thead><tbody><tr><td>식별</td><td>참조 코드(식별번호), 제목, 시기(연·월·일, 추정, 시기 설명), 기술 단계(건 + 계층 경로), 자료유형, 분량</td><td>공개</td><td>시안 반영</td></tr><tr><td>배경</td><td>생산자·출처, 수집 경위, 수집·기증 정보, 생산 조직(컬렉션)</td><td>수집·기증 상세는 관리자만</td><td>시안 반영</td></tr><tr><td>내용과 구조</td><td>설명, 주제어, 원본 형태, 디지털화 정보, 정리 방식(컬렉션)</td><td>공개</td><td>시안 반영</td></tr><tr><td>접근과 이용 조건</td><td>공개 수준, 제한 사유, 권리 상태, 권리자, 이용 조건 문구</td><td>공개(제한 사유는 요지)</td><td>기존 시안부터 있음</td></tr><tr><td>관련 자료</td><td>관련 인물·조직·연표·공간, 같은 묶음의 다른 자료, 원문 주소</td><td>공개</td><td>시안 반영</td></tr><tr><td>주기</td><td>확인 필요 메모</td><td>"확인 중" 배지로만</td><td>기존 시안부터 있음</td></tr><tr><td>기술 통제</td><td>등록·고친 날, 변경 이력, 기술 규칙</td><td>날짜만 공개, 이력은 관리자</td><td>시안 반영</td></tr></tbody></table></div>
+<h3 id="s12">3.4 전거 (ISAAR(CPF) 방식)</h3>
+<ul><li>
+인물: 성명, 다른 표기, 한 줄 소개, 생몰, 약력, 재임(조직·직위·대수·기간), 동명이인 구분, 공개 범위 메모
+</li><li>
+조직: 이름, 다른 이름, 종류, 설치·폐지 연도, 상위 조직, 이어진 방식(이름 변경·승격·통합·분리·재출범)
+</li><li>
+공간: 이름, 다른 이름, 배치도 번호, 준공·철거 연도, 과거·현재 사진, 변천
+</li><li>
+원칙: 이름이 바뀌어도 한 레코드로 잇는다(순천향의과대학 → 순천향대학 → 순천향대학교). 컬렉션의 생산 조직도 이 전거를 가리킴
+</li></ul>
+<h3 id="s13">3.5 공개와 권리</h3>
+<ul><li>
+공개 수준 3단계: 공개, 제한 공개(제목·시기만 보임), 비공개(주소를 알아도 안 열림)
+</li><li>
+권리 상태 6종: 대학 보유, 권리자 허락, 저작권 만료·공공저작물, 외부 공개 자료(주소만), 확인 중, 권리 미확보
+</li><li>
+저장 단계에서 막는 조합: 권리 미확인 + 공개, 개인정보 보임 + 공개, 제한 공개 + 사유 없음
+</li><li>
+이용 조건 문구와 출처 표기 방식은 대학과 정함(시안 문구는 예시)
+</li></ul>
+<h2 id="s14">4. 업무 흐름 (체계 설계)</h2>
+<div class="tw"><table><thead><tr><th>단계</th><th>하는 일</th><th>담당(안)</th><th>남는 것</th><th>시안 기능</th></tr></thead><tbody><tr><td>1 수집 정책</td><td>무엇을, 왜, 어디서 모을지 정함</td><td>편찬팀 + 대학 기록 담당</td><td>수집 정책서, 수집 대상 목록</td><td>(문서)</td></tr><tr><td>2 수집</td><td>부서 이관, 기증, 구술 채록, 웹 수집, 대여 복제</td><td>편찬팀</td><td>인수 목록, 기증 약정서, 구술 동의서</td><td>수집 경위 항목</td></tr><tr><td>3 정리</td><td>실물 정리, 묶음(철) 구성, 목록 작성</td><td>기록 정리 인력</td><td>정리 목록, 컬렉션 구성안</td><td>컬렉션(기록 계층)</td></tr><tr><td>4 디지털화</td><td>보존본(무손실)과 이용본(웹용) 따로 생성</td><td>스캔 인력</td><td>보존 파일, 이용 파일, 디지털화 기록</td><td>원본 형태, 디지털화 정보</td></tr><tr><td>5 기술</td><td>항목 입력, 전거 연결, 주제어 부여</td><td>입력 담당</td><td>원장 레코드(작성 중)</td><td>관리자 입력 화면</td></tr><tr><td>6 점검</td><td>기계 점검 규칙 통과 여부, 확인 필요 메모 처리</td><td>시스템 + 입력 담당</td><td>점검 결과</td><td>기록 점검 화면</td></tr><tr><td>7 승인</td><td>내용·공개 수준·권리 확인 후 공개</td><td>승인 담당</td><td>승인 이력</td><td>승인 절차(Wagtail)</td></tr><tr><td>8 활용</td><td>연표, 이야기, 50년사 원고, 전시</td><td>편찬팀</td><td>이야기, 책 쪽 연결</td><td>이야기, 50년사 화면</td></tr><tr><td>9 보존</td><td>원본 보관, 백업, 파일 고정값 확인</td><td>운영 담당</td><td>백업 기록</td><td>본 구축 과제</td></tr></tbody></table></div>
+<ul><li>
+2026-12-18 기준 작동 시안에서 확인할 수 있는 것은 5~8단계와 2~4단계의 항목. 1·9단계는 문서와 운영 과제
+</li></ul>
+<h2 id="s15">5. 세컨드 브레인 적용 (자료가 책이 되기까지)</h2>
+<p>세컨드 브레인은 개인이 모은 정보를 수집(Capture), 정리(Organize), 추출(Distill), 표현(Express) 4단계로 다루는 지식 관리 방식(Tiago Forte의 Building a Second Brain에서 널리 알려짐). 사내 조사 메모에서도 "스킬 → 세컨드 브레인(지식 연결) → 루틴 → 익스텐션" 순서로 소개됨. 대학 기록에 옮기면 아래와 같음.</p>
+<div class="tw"><table><thead><tr><th>4단계</th><th>대학 기록에서</th><th>시안의 자리</th><th>사람이 판단할 것</th></tr></thead><tbody><tr><td>수집</td><td>자료 한 건을 원장에 올림. 원본은 그대로</td><td>자료(건), 수집 경위</td><td>무엇을 받을지(수집 정책)</td></tr><tr><td>정리</td><td>출처로 한 번, 찾는 길로 여러 번 분류</td><td>컬렉션, 자료유형, 시대, 주제어, 전거 연결</td><td>묶음 구성, 주제어 목록</td></tr><tr><td>추출</td><td>자료에서 사실을 뽑아 연표 항목(사실 카드)으로. 근거 자료를 반드시 붙임</td><td>연표 항목 + 근거 자료 + 확인 필요 메모</td><td>자료끼리 다를 때 어느 쪽을 쓸지</td></tr><tr><td>표현</td><td>사실을 엮어 이야기, 50년사 꼭지, 전시로</td><td>이야기(본문에 연표·인물·자료 끼워 넣기), 50년사 쪽 연결</td><td>무엇을 강조할지(편찬 방향)</td></tr></tbody></table></div>
+<ul><li>
+단계마다 줄어드는 양: 원본 수만 건 → 기술된 자료 → 연표 항목 수백 건 → 이야기 수십 편 → 책 한 권. 위로 갈수록 사람 손이 많이 듦
+</li><li>
+연결: 한쪽에서 한 번만 이으면 양쪽 화면에 나옴(자료에 인물을 달면 인물 화면에 자료가 보임). 세컨드 브레인의 "역링크"와 같은 동작
+</li><li>
+50년사 원고와 웹이 같은 연표 항목을 씀. 원고에서 고친 사실은 원장에서 고쳐야 웹과 책이 어긋나지 않음
+</li></ul>
+<h2 id="s16">6. 온톨로지 적용 (틀리면 안 되는 것만 고정)</h2>
+<ul><li>
+사내 기준: "온톨로지는 틀리면 안 되는 것(금액·권한·지표 정의 등)만 정의하고 나머지는 위키로 둔다", 판단 질문은 "이 용어를 사람마다 다르게 해석하면 문제가 생기나?" (사내 AI 교육 조사 메모)
+</li><li>
+디지털 역사관에서 고정하는 것
+</li></ul>
+<div class="tw"><table><thead><tr><th>구분</th><th>고정 내용</th><th>고정 방법</th></tr></thead><tbody><tr><td>기록의 종류 7가지</td><td>자료(건), 컬렉션, 연표 항목, 인물, 조직, 공간, 이야기</td><td>데이터 구조</td></tr><tr><td>관계</td><td>자료는 컬렉션에 속한다, 자료는 연표의 근거가 된다, 자료에 인물이 나온다·만들었다·기증했다, 조직은 이름 변경·승격·통합·분리·재출범으로 이어진다, 이야기는 자료·연표·인물을 인용한다</td><td>연결 항목과 고르는 값</td></tr><tr><td>통제 값</td><td>공개 수준 3, 권리 상태 6, 기술 단계 4(+건), 수집 경위 8, 원본 형태 7, 연표 구분 8, 조직 이어진 방식 6, 자료와 인물의 관계 4</td><td>코드의 고르는 값. 손으로 칠 수 없음</td></tr><tr><td>핵심 사실</td><td>개교일(1978-03-01), 교명 변천, 역대 학장·총장 대수와 재임 기간</td><td>연표·전거 + 근거 자료. 근거가 다르면 "확인 중"</td></tr></tbody></table></div>
+<ul><li>
+고정하지 않는 것: 설명문, 이야기 본문, 캡션 문장. 편찬팀이 자유롭게 씀
+</li><li>
+한곳에만 정의: 이용 안내의 "기록 체계" 표는 코드의 고르는 값을 그대로 읽어 보여 줌. 정의를 바꾸면 화면도 같이 바뀌어 문서와 시스템이 어긋나지 않음
+</li><li>
+다음 단계(검토): 국제기록관리협의회(ICA)의 기록 맥락 모델 RiC(Records in Contexts)와 그 온톨로지(RiC-O)에 맞춰 내보내기 형식을 둘지. 대학 요구가 있을 때만
+</li></ul>
+<h2 id="s17">7. 하네스 적용 (기계 점검 → 사람 승인 → 기록)</h2>
+<ul><li>
+사내 기준: 하네스는 사람이 매번 붙어 있지 않아도 일이 바르게 흘러가게 하는 장치. 반복 점검은 스크립트에 맡기고 사람은 의도와 예외만 판단 (사내 AI 교육 조사 메모)
+</li><li>
+디지털 역사관에서는 입력 → 기계 점검 → 사람 확인 → 승인 → 공개 → 변경 이력의 순서로 둠
+</li></ul>
+<div class="tw"><table><thead><tr><th>번호</th><th>구분</th><th>규칙</th><th>시안 동작</th></tr></thead><tbody><tr><td>H1</td><td>막음</td><td>공개인데 권리가 확인되지 않은 자료</td><td>저장 거부</td></tr><tr><td>H2</td><td>막음</td><td>제한 공개인데 사유가 없는 자료</td><td>저장 거부</td></tr><tr><td>H3</td><td>막음</td><td>공개인데 개인정보가 보이는 자료</td><td>저장 거부</td></tr><tr><td>H4</td><td>경고</td><td>얼굴이 나오는데 동의서가 없는 공개 자료</td><td>점검 목록</td></tr><tr><td>H5</td><td>경고</td><td>컬렉션을 정하지 않은 자료</td><td>점검 목록</td></tr><tr><td>H6</td><td>경고</td><td>수집 경위가 "확인 중"인 자료</td><td>점검 목록</td></tr><tr><td>H7</td><td>경고</td><td>생산 시기가 비어 있는 자료</td><td>점검 목록</td></tr><tr><td>H8</td><td>경고</td><td>근거 자료가 없는 연표 항목</td><td>점검 목록</td></tr><tr><td>H9</td><td>경고</td><td>근거 자료가 없는 인물·조직</td><td>점검 목록</td></tr><tr><td>H10</td><td>경고</td><td>어디에도 이어지지 않은 자료(근거로 쓰인 것은 제외)</td><td>점검 목록</td></tr></tbody></table></div>
+<ul><li>
+시안 화면: 관리자 &gt; 점검·통계 &gt; 기록 점검. 규칙별 걸린 건수와 항목으로 바로 가는 링크
+</li><li>
+승인 게이트: 입력 담당은 공개할 수 없고 승인 담당만 공개. 모든 변경은 누가 언제 했는지 남음(기존 시안)
+</li><li>
+AI를 쓸 자리(본 구축 때, 대학 합의 후): 사진 설명 초안, 문서 글자 인식, 목록 정리 초안. AI 결과는 늘 "작성 중"으로 들어가고 위 점검과 사람 승인을 거침. 대학 비공개 자료는 합의 전에 외부 AI로 처리하지 않음
+</li></ul>
+<h2 id="s18">8. 웹과 50년사 책을 하나로</h2>
+<ul><li>
+같은 사실: 연표 항목과 전거를 책 원고와 웹이 함께 씀. 연표·인물·자료에 "50년사 쪽"을 적으면 웹에서 책 PDF의 그 쪽이 열림(기존 시안)
+</li><li>
+같은 얼굴: 메인 색 SCH Main Blue #26539C(대학 지정색, 책자 A안과 같음), 본문 Pretendard, 숫자 Geist, 이야기 제목 Noto Serif KR(책자 시안과 같은 글꼴). 디자인팀 제안("메인 컬러나 포인트 서체 중심의 톤 통일")을 따름
+</li><li>
+표지 모티프 공유: 책자 A안의 "50을 이루는 선"을 웹 첫 화면 그림과 이야기 대표 그림 자리에 씀
+</li></ul>
+<h2 id="s19">9. 확인 필요와 한계</h2>
+<ul><li>
+대학 기록 실태(부서별 보유 기록, 사진 원본 수량, 기존 목록)는 아직 모름. 컬렉션 구성은 예시
+</li><li>
+시대 구분 6구간은 공개 연혁으로 끊은 시안 값. 대학과 확정 필요
+</li><li>
+구술 채록 대상·동의서, 기증 약정서 양식 미작성
+</li><li>
+보존(체크섬, 이중 백업, 포맷 이전)은 설계만 있고 시안에 없음
+</li><li>
+KAIT 구축 사례 5곳은 공개 화면만 봄. 관리자 기능은 확인하지 못함
+</li></ul>
+<h2 id="s20">참고</h2>
+<ul><li>
+KAIT 공식 사이트 kait.co.kr: 사업소개, 기록관리 컨설팅, 수집 및 정리, 시스템 구축, 콘텐츠 개발, 솔루션(감어인 R·M·P·O·I), 사업실적(아카이브시스템 등). 2026-12-18 열람
+</li><li>
+KAIT 사업실적에 있는 아카이브 5곳(서울과학기술대, 연세대, 춘천, 국립세계문자박물관, KB)의 공개 화면 (2026-12-18 열람)
+</li><li>
+국제 표준: ICA ISAD(G) 국제 기록 기술 일반 원칙, ICA ISAAR(CPF) 기록 전거 레코드 국제 표준, ICA RiC(Records in Contexts)
+</li></ul></main></body></html>
